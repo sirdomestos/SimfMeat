@@ -83,27 +83,28 @@ font-size: 1.25rem;
 @media (max-width: 768px) {
     /* Уменьшаем шрифты для больших заголовков на мобильных устройствах */
     .titleheadliner {
-        font-size: 100px; /* Значительно меньше, чем 150px */
+        font-size: 80px; /* Значительно меньше, чем 150px */
         line-height: 1; /* Опционально: уменьшаем интерлиньяж, чтобы сэкономить место */
     }
 
     .subheadliner {
-        font-size: 50px; /* Значительно меньше, чем 60px */
+        font-size: 30px; /* Значительно меньше, чем 60px */
         margin-top: -20px; /* Корректируем отрицательный отступ */
     }
   .main{
-    background-size: auto 100%;
+    background-size: auto 93%;
     background-position-x: center;
   }
   .contentArea{
-    padding: 2rem 3rem;
+    padding: 8rem 3rem;
   }
   .content{
     box-sizing: border-box;
     padding: 2rem 3rem;
   }
   .headliner{
-    font-size:80px;
-    padding: 0rem; /* Значительно меньше, чем 150px */
+    font-size:60px;
+    padding: 0rem;
+    margin-bottom: -4rem; /* Значительно меньше, чем 150px */
 }
 }
