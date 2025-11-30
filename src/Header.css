@@ -53,3 +53,12 @@ p{
     margin: 0px;
 font-family: 'Geometria-Regular';
 }
+
+@media (max-width: 768px) {
+.pages{
+    /* Главный код для скрытия элемента */
+    display: none; 
+    /* !important обычно не нужен, но может быть использован, 
+       если другие стили его переопределяют. */
+  }
+}

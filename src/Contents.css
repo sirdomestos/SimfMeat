@@ -11,12 +11,7 @@
    вам придется применить 'хак' с отрицательными margin.
    Для целей этой задачи, давайте считать, что .slider-wrapper 
    находится внутри контейнера, который управляет его максимальной шириной. */
-.content {
-    color: black;
-    /* Уменьшил padding, чтобы было удобнее тестировать */
-    padding: 10vh 20vw; 
-    width: 100vw;
-}
+
 
 .product-slider-container {
     /* Это контейнер для всего слайдера, включая кнопки */
@@ -100,4 +95,46 @@
 
 .next-button {
     right: 5px;
+}
+@media (max-width: 768px) {
+    
+    /* 1. Скрываем навигационные кнопки слайдера */
+    .nav-button {
+        display: none;
+    }
+
+    /* 2. Изменяем .slider-track на вертикальный список */
+    .product-slider-container {
+        /* Убедимся, что контейнер не пытается вместить все горизонтально */
+        overflow: hidden; 
+    }
+    
+    .slider-track.mobile-vertical {
+        /* Сброс flex-wrap для вертикального расположения */
+        flex-wrap: wrap; 
+        /* transform: none будет применен в React-компоненте */
+        transition: none; /* Отключаем анимацию сдвига */
+        flex-direction: column; /* Размещение элементов в колонку */
+    }
+
+    /* 3. Каждая карточка занимает 100% ширины */
+    .product-card {
+        /* ✨ КЛЮЧЕВОЕ ИЗМЕНЕНИЕ ДЛЯ МОБИЛЬНЫХ */
+        flex: 0 0 100%; /* Карточка занимает всю доступную ширину */
+        /* Добавьте отступ между карточками */
+        margin-bottom: 20px; 
+    }
+
+    /* 4. Дополнительный стиль для кнопки "Показать больше" */
+    .show-more-button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        margin-top: 10px;
+        text-align: center;
+        border: 1px solid #ccc; /* Пример стиля */
+        background-color: #f9f9f9;
+        cursor: pointer;
+        /* ... другие стили ... */
+    }
 }
