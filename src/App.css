@@ -1,0 +1,51 @@
+#root {
+  margin: 0;
+  --bg-color: #161616;
+  --block-color: #1d1d1d;
+  --main-text: black;
+  --sub-text: #c9c9c9;
+  --spacing-unit: 1rem;
+  font-family: var(--font-text);
+  --font-main: 20pt;
+  color: var(--main-text);
+  font-size:24px
+}
+.main{
+  position: relative; /* Необязательно для этого примера, но полезно */
+  background-image: url("./main.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.headliner{
+  font-size:150px;
+  font-family: 'BebasNeue';
+}
+.subheadliner{
+  margin-top: -60px;
+  font-size: 60px;
+  font-family: 'BebasNeue';
+}
+
+@font-face {
+  font-family: "BebasNeue"; /* 1. Задайте имя для вашего шрифта */
+  src: url("./BebasNeueBold.woff2") format("woff2"); /* (добавьте другие форматы для совместимости) */
+  font-weight: bold; /* 3. Опционально: задайте его начертание */
+  font-style: normal; /* 4. Опционально: задайте его стиль */
+}
+@font-face {
+  font-family: "Geometria-Regular"; /* 1. Задайте имя для вашего шрифта */
+  src: url("./Geometria-Regular.woff2") format("woff2"); /* (добавьте другие форматы для совместимости) */
+  font-weight: normal; /* 3. Опционально: задайте его начертание */
+  font-style: normal; /* 4. Опционально: задайте его стиль */
+}
+@font-face {
+  font-family: "Geometria-Medium"; /* 1. Задайте имя для вашего шрифта */
+  src: url("./Geometria-Medium.woff2") format("woff2"); /* (добавьте другие форматы для совместимости) */
+  font-weight: normal; /* 3. Опционально: задайте его начертание */
+  font-style: normal; /* 4. Опционально: задайте его стиль */
+}

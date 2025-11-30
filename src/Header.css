@@ -1,0 +1,55 @@
+.header{
+    padding-top: 2rem;
+}
+
+
+.pages{
+    font-size: 30px;
+}
+
+.info, .pages{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 2rem;
+}
+.info{
+    gap: 50px;
+}
+.pages{
+    gap: 150px;
+    font-family: 'Geometria-Medium';
+}
+
+.item{
+    color: white; /* Для читаемости на темном фоне */
+    font-size: 24px;
+
+}
+
+.link{
+ text-align: center;
+ width: auto;
+ text-decoration: none;
+}
+.address{
+    text-align: right;
+}
+.contacts{
+    text-align: left;
+}
+
+.circle {
+    /* Создаем круг */
+    width: 200px;
+    height: 80px;
+    background-color: white; /* Белый цвет, как на изображении */
+    border-radius: 50%;
+    
+    margin: 0 40px; 
+}
+p{
+    margin: 0px;
+font-family: 'Geometria-Regular';
+}
