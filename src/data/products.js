@@ -112,8 +112,6 @@ export const top = [
   { id: 1, name: "Сарделька с сыром", image: "/images/IMG_1636.JPG" },
   { id: 3, name: "Колбаски гриль премиум (свиные)", image: "/images/IMG_1016.JPG" },
   { id: 6, name: "Балык Боярский с/к", image: "/images/IMG_1762.JPG" },
-  { id: 7, name: "Вырезка Экстра с/к", image: "/images/IMG_1761.JPG" },
   { id: 8, name: "Грудинка Пикантная с/к", image: "/images/IMG_1642.JPG" },
   { id: 9, name: "Корейка Венгерская", image: "/images/IMG_1768.JPG" }
-
 ];
