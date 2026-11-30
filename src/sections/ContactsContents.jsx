@@ -1,35 +1,42 @@
 import '../styles/global.css';
 import '../styles/components.css';
-import { MapPin, Phone, Clock, Mail, MessageCircle, Car } from 'lucide-react';
+import { MapPin, Phone, Clock, Mail, MessageCircle } from 'lucide-react';
+import { useContent, telHref } from '../content/ContentContext';
 
-const blocks = [
-    {
-        id: 2,
-        header: 'Телефон',
-        items: [
-            { icon: <Phone size={20} strokeWidth={1.5} />, text: '+7 (978) 529-56-07', href: 'tel:+79785295607' },
-            { icon: <Clock size={20} strokeWidth={1.5} />, text: 'Пн–Вс с 8:00 до 20:00' },
-            { icon: <MessageCircle size={20} strokeWidth={1.5} />, text: 'Звоните, мы будем рады вам ответить!' },
-        ],
-    },
-    {
-        id: 3,
-        header: 'Электронная почта',
-        items: [
-            { icon: <Mail size={20} strokeWidth={1.5} />, text: 'antoha280201@mail.ru', href: 'mailto:antoha280201@mail.ru' },
-            { icon: <MessageCircle size={20} strokeWidth={1.5} />, text: 'Задавайте любые вопросы, мы оперативно ответим!' },
-        ],
-    },
+const ICON = { size: 20, strokeWidth: 1.5 };
+
+function buildBlocks({ phones, emails, address, hours }) {
+    return [
         {
-        id: 1,
-        header: 'Адрес',
-        items: [
-            { icon: <MapPin size={20} strokeWidth={1.5} />, text: 'г. Симферополь, ул. Севастопольская, 31' },
-        ],
-    }
-];
+            id: 2,
+            header: 'Телефон',
+            items: [
+                ...phones.map((p) => ({ icon: <Phone {...ICON} />, text: p, href: telHref(p) })),
+                ...(hours ? [{ icon: <Clock {...ICON} />, text: hours }] : []),
+                { icon: <MessageCircle {...ICON} />, text: 'Звоните, мы будем рады вам ответить!' },
+            ],
+        },
+        {
+            id: 3,
+            header: 'Электронная почта',
+            items: [
+                ...emails.map((e) => ({ icon: <Mail {...ICON} />, text: e, href: `mailto:${e}` })),
+                { icon: <MessageCircle {...ICON} />, text: 'Задавайте любые вопросы, мы оперативно ответим!' },
+            ],
+        },
+        {
+            id: 1,
+            header: 'Адрес',
+            items: address ? [{ icon: <MapPin {...ICON} />, text: address }] : [],
+        },
+    ].filter((b) => b.items.length > 0);
+}
+
 
 export default function ContactsContents() {
+    const { contacts } = useContent();
+    const blocks = buildBlocks(contacts);
+
     return (
         <div className="contacts-contents">
             {blocks.map((block) => (

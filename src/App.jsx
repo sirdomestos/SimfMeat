@@ -1,6 +1,6 @@
 import './styles/global.css';
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import SkeletonPage from './components/SkeletonPage';
@@ -12,11 +12,14 @@ const ProductsPage = lazy(() => import('./pages/ProductsPage'));
 const BusinessPage = lazy(() => import('./pages/BusinessPage'));
 const ContactsPage = lazy(() => import('./pages/ContactsPage'));
 const NewsPage = lazy(() => import('./pages/NewsPage'));
+const AdminPage = lazy(() => import('./admin/AdminPage'));
 
 export default function App() {
+  const isAdmin = useLocation().pathname.startsWith('/admin');
+
   return (
     <div>
-      <Header />
+      {!isAdmin && <Header />}
       <Suspense fallback={<SkeletonPage />}>
         <Routes>
           <Route path="*" element={<><Seo title="Страница не найдена" description="Такой страницы нет." noindex /><h2>404: Страница не найдена</h2></>} />
@@ -25,10 +28,11 @@ export default function App() {
           <Route path="/business" element={<BusinessPage />} />
           <Route path="/contacts" element={<ContactsPage />} />
           <Route path="/news" element={<NewsPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/skeleton" element={<SkeletonPage />} />
         </Routes>
       </Suspense>
-      <Footer />
+      {!isAdmin && <Footer />}
     </div>
   )
 }

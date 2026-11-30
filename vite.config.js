@@ -31,7 +31,7 @@ function seoFiles(siteUrl) {
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\nDisallow: /skeleton\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+        source: `User-agent: *\nAllow: /\nDisallow: /skeleton\nDisallow: /admin\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
       })
     },
   }
@@ -51,6 +51,13 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: env.VITE_BASE || '/',
+    // В режиме разработки запросы к API и фото уходят на локальный сервер (npm run server)
+    server: {
+      proxy: {
+        '/api': 'http://localhost:3000',
+        '/uploads': 'http://localhost:3000',
+      },
+    },
     define: { __SITE_URL__: JSON.stringify(siteUrl) },
     plugins: [
       react({

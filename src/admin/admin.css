@@ -1,0 +1,378 @@
+/* Админка. Все классы с префиксом adm-, чтобы не пересекаться со стилями сайта */
+
+.adm {
+  --bg: #f4f4f2;
+  --card: #fff;
+  --line: #dcdcd8;
+  --text: #1b1b1b;
+  --muted: #6b6b66;
+  --accent: #1b1b1b;
+  --danger: #c0392b;
+  --ok: #1e7b45;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  padding-bottom: 5rem;
+}
+
+.adm *,
+.adm *::before,
+.adm *::after {
+  box-sizing: border-box;
+}
+
+.adm h1,
+.adm h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.adm h1 { font-size: 1.4rem; }
+.adm h2 { font-size: 1.1rem; }
+
+.adm-center {
+  max-width: 480px;
+  margin: 20vh auto 0;
+  padding: 0 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ── Вход ── */
+
+.adm-login {
+  max-width: 360px;
+  margin: 15vh auto 0;
+  padding: 1.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Верхняя панель ── */
+
+.adm-top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.adm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.adm-tabs button {
+  border: 0;
+  background: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.adm-tabs button:hover { background: var(--bg); }
+
+.adm-tabs button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.adm-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.adm-top-actions a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.adm-top-actions a:hover { color: var(--text); }
+
+.adm-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+/* ── Нижняя панель сохранения ── */
+
+.adm-savebar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+
+/* ── Кнопки и поля ── */
+
+.adm-btn {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--card);
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.adm-btn:hover:not(:disabled) { background: var(--bg); }
+
+.adm-btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.adm-btn-primary:hover:not(:disabled) { background: #000; }
+
+.adm-btn-ghost {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.adm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.adm-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+}
+
+.adm-icon-btn:hover:not(:disabled) { background: var(--bg); }
+.adm-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.adm-danger { color: var(--danger); }
+
+.adm-input,
+.adm select {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+
+.adm textarea.adm-input {
+  resize: vertical;
+}
+
+.adm-input:focus,
+.adm select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.adm-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.adm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 380px;
+  align-items: flex-start;
+}
+
+.adm-form .adm-field { width: 100%; }
+
+.adm-error { color: var(--danger); margin: 0; }
+.adm-ok { color: var(--ok); margin: 0; }
+.adm-hint { color: var(--muted); margin: 0.25rem 0 0; font-size: 0.9rem; }
+.adm-empty { color: var(--muted); }
+
+/* ── Секции и карточки ── */
+
+.adm-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.adm-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.adm-card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.adm-card-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.adm-row-buttons {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.adm-strings { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+.adm-string-row { display: flex; gap: 0.5rem; width: 100%; max-width: 420px; }
+
+/* ── Товары ── */
+
+.adm-products {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.adm-categories {
+  position: sticky;
+  top: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.adm-cat {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.adm-cat span { color: var(--muted); }
+.adm-cat.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.adm-cat.active span { color: #ccc; }
+
+.adm-category-bar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.adm-category-bar .adm-field { flex: 1; }
+
+.adm-product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.9rem;
+}
+
+.adm-product {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.adm-product .adm-row-buttons { justify-content: flex-end; }
+
+.adm-thumb {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  padding: 0;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  overflow: hidden;
+  color: var(--muted);
+  font: inherit;
+}
+
+.adm-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.adm-thumb em {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.3rem;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-style: normal;
+  font-size: 0.8rem;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.adm-thumb:hover em,
+.adm-thumb:focus-visible em,
+.adm-thumb:disabled em { opacity: 1; }
+
+/* ── Телефон ── */
+
+@media (max-width: 760px) {
+  .adm-products { grid-template-columns: 1fr; }
+  .adm-categories { position: static; flex-direction: row; flex-wrap: wrap; }
+  .adm-card { flex-direction: column; }
+  .adm-row-buttons { align-self: flex-end; }
+  .adm-top { padding: 0.6rem 1rem; }
+  .adm-main { padding: 1rem; }
+}

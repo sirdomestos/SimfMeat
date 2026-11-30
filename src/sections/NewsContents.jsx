@@ -1,10 +1,11 @@
 import '../styles/global.css';
 import '../styles/components.css';
 import Content from '../components/Content';
-import Principles from '../components/Principles';
-import { news } from '../data/tests';
+import { useContent } from '../content/ContentContext';
 
 export default function NewsContents() {
+    const { news } = useContent();
+
     return (
         <div className="maincontents">
             {news.map((item, i) => (

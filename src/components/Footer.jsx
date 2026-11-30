@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import '../styles/components.css';
+import { useContent, telHref } from '../content/ContentContext';
 
 export default function Footer() {
+    const { contacts } = useContent();
+
     return (
         <footer className="footer">
             <div className="footer-inner">
@@ -22,11 +25,13 @@ export default function Footer() {
                 </nav>
 
                 <div className="footer-contacts">
-                    <a className="footer-contact-item" href="tel:+79785295607">+7 (978) 529-56-07</a>
-                    <a className="footer-contact-item" href="tel:+79787183062">+7 (978) 718-30-62</a>
-                    <a className="footer-contact-item" href="mailto:antoha280201@mail.ru">antoha280201@mail.ru</a>
-                    <a className="footer-contact-item" href="mailto:o79788369290@yandex.ru">o79788369290@yandex.ru</a>
-                    <p className="footer-contact-item">г. Симферополь, ул. Севастопольская, 31</p>
+                    {contacts.phones.map((p) => (
+                        <a key={p} className="footer-contact-item" href={telHref(p)}>{p}</a>
+                    ))}
+                    {contacts.emails.map((e) => (
+                        <a key={e} className="footer-contact-item" href={`mailto:${e}`}>{e}</a>
+                    ))}
+                    {contacts.address && <p className="footer-contact-item">{contacts.address}</p>}
                 </div>
 
             </div>

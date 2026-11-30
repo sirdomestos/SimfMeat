@@ -1,14 +1,17 @@
 import { useState, useEffect } from 'react'
 import './Header.css'
 import { Link } from 'react-router-dom';
+import { useContent, telHref } from '../content/ContentContext';
 
 export default function Header() {
+    const { contacts } = useContent();
+    const phone = contacts.phones[0] || '';
     const [scrolled, setScrolled] = useState(false);
     const [copied, setCopied] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
 
     const handleCopyPhone = () => {
-        navigator.clipboard.writeText('+79781234567');
+        navigator.clipboard.writeText(phone.replace(/[^\d+]/g, ''));
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
     };
@@ -46,7 +49,7 @@ export default function Header() {
 
                     <div className="header-contact">
                         <span className="phone" onClick={handleCopyPhone}>
-                            {copied ? 'Скопировано!' : '+7 (978) 529-56-07'}
+                            {copied ? 'Скопировано!' : phone}
                         </span>
                     </div>
                 </div>
@@ -76,7 +79,7 @@ export default function Header() {
                 <Link className="mobile-nav-link" to="/products" onClick={closeMenu}>Продукция</Link>
                 <Link className="mobile-nav-link" to="/contacts" onClick={closeMenu}>Контакты</Link>
                 <Link className="mobile-nav-link" to="/news" onClick={closeMenu}>Новости</Link>
-                <a className="mobile-nav-phone" href="tel:+79781234567">+7 (978) 529-56-07</a>
+                {phone && <a className="mobile-nav-phone" href={telHref(phone)}>{phone}</a>}
             </div>
         </>
     );
