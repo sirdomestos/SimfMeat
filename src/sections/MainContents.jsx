@@ -4,14 +4,14 @@ import '../styles/components.css';
 import Slider from '../components/Slider';
 import Content from '../components/Content';
 import Principles from '../components/Principles';
-import { specials } from '../data/products';
+import { top } from '../data/products';
 import { texts, principles } from '../data/tests';
 
 export default function MainContents() {
     return (
         <div className="maincontents">
             <Content align={'end'} header={'топ продаж'} />
-            <Slider best={specials} />
+            <Slider best={top} />
             {texts.map((item, i) => (
                 <Fragment key={item.id}>
                     <Content
