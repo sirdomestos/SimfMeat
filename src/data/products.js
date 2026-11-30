@@ -110,8 +110,10 @@ export const specials = [
 ];
 export const top = [
   { id: 1, name: "Сарделька с сыром", image: "/images/IMG_1636.JPG" },
-  { id: 3, name: "Колбаски гриль премиум (свиные)", image: "/images/IMG_1016.JPG" },
-  { id: 6, name: "Балык Боярский с/к", image: "/images/IMG_1762.JPG" },
-  { id: 8, name: "Грудинка Пикантная с/к", image: "/images/IMG_1642.JPG" },
-  { id: 9, name: "Корейка Венгерская", image: "/images/IMG_1768.JPG" }
+  { id: 2, name: "Колбаски гриль премиум (свиные)", image: "/images/IMG_1016.JPG" },
+  { id: 3, name: "Балык Боярский с/к", image: "/images/IMG_1762.JPG" },
+  { id: 4, name: "Грудинка Пикантная с/к", image: "/images/IMG_1642.JPG" },
+  { id: 5, name: "Корейка Венгерская", image: "/images/IMG_1768.JPG" },
+  { id: 6, name: "Сосиска Неженка", image: "/images/IMG_1010.JPG" },
+
 ];
