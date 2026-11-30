@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import './Header.css'
 import { Link } from 'react-router-dom';
+import logo from '../assets/images/logo.svg';
 import { useContent, telHref } from '../content/ContentContext';
 
 export default function Header() {
@@ -36,8 +37,7 @@ export default function Header() {
                 {/* Десктоп */}
                 <div className="header-inner">
                     <div className="header-brand">
-                        <div className="circle" />
-                        <span className="brand-name">СМК</span>
+                        <img className="logo" src={logo} alt="СМК" />
                     </div>
 
                     <nav className="header-nav">
@@ -57,7 +57,7 @@ export default function Header() {
                 {/* Мобильная шапка */}
                 <div className="mobile-bar">
                     <div className="header-brand">
-                        <div className="circle" />
+                        <img className="logo" src={logo} alt="СМК" />
                         <span className="brand-name">СМК</span>
                     </div>
                     <button

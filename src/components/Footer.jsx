@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import logo from '../assets/images/logo.svg';
 import '../styles/components.css';
 import { useContent, telHref } from '../content/ContentContext';
 
@@ -11,7 +12,7 @@ export default function Footer() {
 
                 <div className="footer-brand">
                     <div className="footer-logo">
-                        <div className="footer-circle" />
+                        <img className="footer-logo-img" src={logo} alt="СМК" />
                         <span className="footer-brand-name">СМК</span>
                     </div>
                     <p className="footer-desc">Симферопольский мясокомбинат — натуральные продукты из Крыма без химии и консервантов.</p>
