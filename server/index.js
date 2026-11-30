@@ -23,7 +23,31 @@ await fs.mkdir(UPLOAD_DIR, { recursive: true });
 const contentFile = path.join(DATA_DIR, 'content.json');
 let content;
 try {
-    content = normalizeContent(JSON.parse(await fs.readFile(contentFile, 'utf8')));
+    const saved = JSON.parse(await fs.readFile(contentFile, 'utf8'));
+    // Миграция: у уже сохранённых категорий нет полей cooking/description — берём стартовые.
+    // Если ключ есть (даже пустой), значит его правили в админке, и мы его не трогаем.
+    let migrated = false;
+    for (const def of defaultContent.products.categories) {
+        const cat = saved.products?.categories?.find((c) => c.id === def.id);
+        if (!cat) continue;
+        for (const key of ['cooking', 'description']) {
+            if (!(key in cat)) { cat[key] = def[key]; migrated = true; }
+        }
+    }
+    // Миграция: тестовые подробности для товаров, у которых ничего не заполнено.
+    // Ключ demo есть у всех уже сохранённых после этой версии товаров — их не трогаем.
+    const DETAILS = ['weight', 'composition', 'kcal', 'protein', 'fat', 'carbs', 'cooking', 'price', 'description'];
+    for (const def of defaultContent.products.categories) {
+        const cat = saved.products?.categories?.find((c) => c.id === def.id);
+        for (const defItem of def.items) {
+            const item = cat?.items?.find((x) => String(x.id) === String(defItem.id));
+            if (!item || 'demo' in item || DETAILS.some((key) => item[key])) continue;
+            for (const key of [...DETAILS, 'demo']) item[key] = defItem[key];
+            migrated = true;
+        }
+    }
+    content = normalizeContent(saved);
+    if (migrated) await fs.writeFile(contentFile, JSON.stringify(content, null, 2));
 } catch {
     content = normalizeContent(defaultContent);
     await fs.writeFile(contentFile, JSON.stringify(content, null, 2));

@@ -22,7 +22,24 @@ function withIds(list) {
     });
 }
 
-const product = (p) => ({ id: p?.id, name: str(p?.name, 200), image: imagePath(p?.image) });
+const product = (p) => ({
+    id: p?.id,
+    name: str(p?.name, 200),
+    image: imagePath(p?.image),
+    // подробности для окна товара; всё необязательно
+    category: str(p?.category, 150),
+    weight: str(p?.weight, 60),
+    composition: str(p?.composition, 1500),
+    kcal: str(p?.kcal, 12),
+    protein: str(p?.protein, 12),
+    fat: str(p?.fat, 12),
+    carbs: str(p?.carbs, 12),
+    cooking: str(p?.cooking, 60),
+    price: str(p?.price, 40),
+    description: str(p?.description, 1500),
+    // true — подробности тестовые, в окне товара показывается пометка
+    demo: p?.demo === true,
+});
 
 export function normalizeContent(input) {
     if (!input || typeof input !== 'object') throw new Error('Ожидался объект');
@@ -43,6 +60,9 @@ export function normalizeContent(input) {
                 arr(p.categories, 30).map((cat) => ({
                     id: cat?.id,
                     title: str(cat?.title, 150),
+                    // значения по умолчанию для окна товара; у отдельного товара можно задать своё
+                    cooking: str(cat?.cooking, 60),
+                    description: str(cat?.description, 1500),
                     items: withIds(arr(cat?.items, 500).map(product)).filter((x) => x.name || x.image),
                 })),
             ),

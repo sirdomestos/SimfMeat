@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/images/logo.svg';
 import '../styles/components.css';
-import { useContent, telHref } from '../content/ContentContext';
+import { useContent, telHref, mapHref } from '../content/ContentContext';
 
 export default function Footer() {
     const { contacts } = useContent();
@@ -32,7 +32,10 @@ export default function Footer() {
                     {contacts.emails.map((e) => (
                         <a key={e} className="footer-contact-item" href={`mailto:${e}`}>{e}</a>
                     ))}
-                    {contacts.address && <p className="footer-contact-item">{contacts.address}</p>}
+                    {contacts.address && (
+                        <a className="footer-contact-item" href={mapHref(contacts.address)}
+                            target="_blank" rel="noopener noreferrer">{contacts.address}</a>
+                    )}
                 </div>
 
             </div>

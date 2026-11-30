@@ -312,6 +312,15 @@
 
 .adm-category-bar .adm-field { flex: 1; }
 
+.adm-category-defaults {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
 .adm-product-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -365,6 +374,50 @@
 .adm-thumb:hover em,
 .adm-thumb:focus-visible em,
 .adm-thumb:disabled em { opacity: 1; }
+
+/* Подробности товара: раскрытая карточка занимает всю строку */
+
+.adm-product-open {
+  grid-column: 1 / -1;
+}
+
+.adm-details-toggle {
+  width: 100%;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.adm-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.adm-details > .adm-hint,
+.adm-details > .adm-details-nutrition,
+.adm-details > label:nth-last-of-type(-n + 2) {
+  grid-column: 1 / -1;
+}
+
+.adm-check {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.adm-check input {
+  margin-top: 0.2rem;
+}
+
+.adm-details-nutrition {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.75rem;
+}
 
 /* ── Телефон ── */
 

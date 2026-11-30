@@ -1,7 +1,7 @@
 import '../styles/global.css';
 import '../styles/components.css';
 import { MapPin, Phone, Clock, Mail, MessageCircle } from 'lucide-react';
-import { useContent, telHref } from '../content/ContentContext';
+import { useContent, telHref, mapHref } from '../content/ContentContext';
 
 const ICON = { size: 20, strokeWidth: 1.5 };
 
@@ -27,7 +27,7 @@ function buildBlocks({ phones, emails, address, hours }) {
         {
             id: 1,
             header: 'Адрес',
-            items: address ? [{ icon: <MapPin {...ICON} />, text: address }] : [],
+            items: address ? [{ icon: <MapPin {...ICON} />, text: address, href: mapHref(address), external: true }] : [],
         },
     ].filter((b) => b.items.length > 0);
 }
@@ -47,7 +47,8 @@ export default function ContactsContents() {
                             <div key={i} className="contacts-item">
                                 <span className="contacts-icon">{item.icon}</span>
                                 {item.href
-                                    ? <a href={item.href} className="contacts-text contacts-link">{item.text}</a>
+                                    ? <a href={item.href} className="contacts-text contacts-link"
+                                        {...(item.external && { target: '_blank', rel: 'noopener noreferrer' })}>{item.text}</a>
                                     : <span className="contacts-text">{item.text}</span>
                                 }
                             </div>

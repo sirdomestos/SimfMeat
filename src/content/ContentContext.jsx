@@ -30,3 +30,8 @@ export const useContent = () => useContext(ContentContext);
 // Номер для ссылки tel: берём из показанного текста, чтобы они не расходились
 // eslint-disable-next-line react-refresh/only-export-components
 export const telHref = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`;
+
+// Ссылка на адрес в Яндекс Картах: открывается поиск по тексту адреса
+// (на телефоне предложит открыть приложение, если оно установлено)
+// eslint-disable-next-line react-refresh/only-export-components
+export const mapHref = (address) => `https://yandex.ru/maps/?text=${encodeURIComponent(address)}`;

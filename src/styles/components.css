@@ -26,6 +26,13 @@
 }
 
 .product-card {
+  /* карточка — кнопка (открывает окно товара), поэтому сбрасываем стили браузера */
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
   flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
   display: flex;
   flex-direction: column;
@@ -370,6 +377,15 @@ a.footer-contact-item:hover {
   .product-slider-container {
     overflow: hidden;
     padding: 0 1rem;
+  }
+
+  /* Заголовок раздела ближе к продукции под ним (было ~52px, стало ~16px) */
+  .content:has(+ .product-slider-container) {
+    padding-bottom: 0.5rem;
+  }
+
+  .content + .product-slider-container .slider-wrapper {
+    padding-top: 0.5rem;
   }
 
   .slider-track.mobile-vertical {

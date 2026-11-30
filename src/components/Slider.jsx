@@ -20,7 +20,7 @@ const ChevronRight = () => (
     </svg>
 );
 
-export default function ProductList({ best }) {
+export default function ProductList({ best, category }) {
     const [currentIndex, setCurrentIndex] = useState(0);
     const trackRef = useRef(null);
     const containerRef = useRef(null);
@@ -84,11 +84,7 @@ export default function ProductList({ best }) {
             <div className="slider-wrapper">
                 <div className={`slider-track ${isMobile ? 'mobile-vertical' : ''}`} ref={trackRef}>
                     {cardsToShow.map(product => (
-                        <ProductCard
-                            key={product.id}
-                            name={product.name}
-                            image={product.image}
-                        />
+                        <ProductCard key={product.id} product={product} category={category} />
                     ))}
                 </div>
             </div>

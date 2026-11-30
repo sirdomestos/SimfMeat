@@ -31,7 +31,7 @@ export default function ProductsContents() {
                 .map((category) => (
                     <Fragment key={category.id}>
                         <Content align={'start'} header={category.title} />
-                        <Slider best={category.items} />
+                        <Slider best={category.items} category={category.title} />
                     </Fragment>
                 ))}
         </div>

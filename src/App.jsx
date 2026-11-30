@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import SkeletonPage from './components/SkeletonPage';
 import Seo from './components/Seo';
 import OrgJsonLd from './components/OrgJsonLd';
+import ScrollToTop from './components/ScrollToTop';
 
 // Страницы грузятся отдельными чанками; пока грузятся — показываем скелетон
 const MainPage = lazy(() => import('./pages/MainPage'));
@@ -20,6 +21,7 @@ export default function App() {
 
   return (
     <div>
+      <ScrollToTop />
       {!isAdmin && <Header />}
       <OrgJsonLd />
       <main>

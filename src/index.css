@@ -8,6 +8,17 @@
   text-rendering: optimizeLegibility;
 }
 
+/* Убирает синюю (серую) вспышку при нажатии на ссылки и кнопки на телефоне.
+   Фокус с клавиатуры (outline) не трогаем — он нужен для доступности. */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation; /* без задержки и двойного тапа-зума на кнопках */
+}
+
 body {
   margin: 0;
   min-width: 320px;
