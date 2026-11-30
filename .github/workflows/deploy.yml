@@ -31,7 +31,10 @@ jobs:
       # Оригиналы фото весят ~1,4 ГБ, а лимит GitHub Pages — 1 ГБ.
       # Сжимаем только на сервере, файлы в репозитории не меняются.
       - name: Compress product photos
-        run: mogrify -auto-orient -resize '900x900>' -quality 72 public/images/*.JPG
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick
+          mogrify -auto-orient -resize '900x900>' -quality 72 public/images/*.JPG
 
       - run: npm ci
 
