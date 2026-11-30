@@ -1,0 +1,83 @@
+import { useState, useEffect } from 'react'
+import './Header.css'
+import { Link } from 'react-router-dom';
+
+export default function Header() {
+    const [scrolled, setScrolled] = useState(false);
+    const [copied, setCopied] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    const handleCopyPhone = () => {
+        navigator.clipboard.writeText('+79781234567');
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500);
+    };
+
+    useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    useEffect(() => {
+        document.body.style.overflow = menuOpen ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [menuOpen]);
+
+    const closeMenu = () => setMenuOpen(false);
+
+    return (
+        <>
+            <header className={`header${scrolled ? ' scrolled' : ''}`}>
+
+                {/* Десктоп */}
+                <div className="header-inner">
+                    <div className="header-brand">
+                        <div className="circle" />
+                        <span className="brand-name">СМК</span>
+                    </div>
+
+                    <nav className="header-nav">
+                        <Link className="nav-link" to="/">О нас</Link>
+                        <Link className="nav-link" to="/products">Продукция</Link>
+                        <Link className="nav-link" to="/news">Новости</Link>
+                        <Link className="nav-link" to="/contacts">Контакты</Link>
+                    </nav>
+
+                    <div className="header-contact">
+                        <span className="phone" onClick={handleCopyPhone}>
+                            {copied ? 'Скопировано!' : '+7 (978) 529-56-07'}
+                        </span>
+                    </div>
+                </div>
+
+                {/* Мобильная шапка */}
+                <div className="mobile-bar">
+                    <div className="header-brand">
+                        <div className="circle" />
+                        <span className="brand-name">СМК</span>
+                    </div>
+                    <button
+                        className={`burger${menuOpen ? ' burger-open' : ''}`}
+                        onClick={() => setMenuOpen(o => !o)}
+                        aria-label="Меню"
+                    >
+                        <span />
+                        <span />
+                        <span />
+                    </button>
+                </div>
+
+            </header>
+
+            {/* Оверлей мобильного меню */}
+            <div className={`mobile-nav${menuOpen ? ' mobile-nav-open' : ''}`}>
+                <Link className="mobile-nav-link" to="/" onClick={closeMenu}>О нас</Link>
+                <Link className="mobile-nav-link" to="/products" onClick={closeMenu}>Продукция</Link>
+                <Link className="mobile-nav-link" to="/contacts" onClick={closeMenu}>Контакты</Link>
+                <Link className="mobile-nav-link" to="/news" onClick={closeMenu}>Новости</Link>
+                <a className="mobile-nav-phone" href="tel:+79781234567">+7 (978) 529-56-07</a>
+            </div>
+        </>
+    );
+}

@@ -1,0 +1,113 @@
+@font-face {
+  font-family: "BebasNeue";
+  src: url("../assets/fonts/BebasNeueBold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Geometria-Regular";
+  src: url("../assets/fonts/Geometria-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Geometria-Medium";
+  src: url("../assets/fonts/Geometria-Medium.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+#root {
+  font-size: 1rem;
+  font-family: 'Geometria-Regular', system-ui, sans-serif;
+}
+
+.main {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  width: 100vw;
+  height: 50vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contentArea {
+  flex-grow: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 8vh 12vw;
+}
+
+.content-container {
+  color: white;
+}
+
+.headliner,
+.titleheadliner {
+  font-size: 100px;
+  font-family: 'BebasNeue';
+  line-height: 0.8;
+}
+
+/* заголовки h1/h2 выглядят так же, как раньше div */
+h1.titleheadliner,
+h2.headliner {
+  margin: 0;
+  font-weight: normal;
+}
+
+.subheadliner {
+  font-size: 20px;
+  font-family: 'Geometria-Regular';
+  width: 40vw;
+}
+
+.content {
+  box-sizing: border-box;
+  width: 100%;
+  color: #111;
+  padding: 4vh 12vw 2vh;
+}
+
+.content-text {
+  font-family: 'Geometria-Regular', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #444;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .titleheadliner {
+    font-size: 56px;
+    line-height: 1;
+  }
+
+  .subheadliner {
+    font-size: 16px;
+    margin-top: -10px;
+    width: 80vw;
+  }
+
+  .main {
+    background-size: cover;
+    background-position: center 20%;
+  }
+
+  .contentArea {
+    padding: 6rem 2rem 1.5rem;
+  }
+
+  .content {
+    padding: 2rem 2rem;
+  }
+
+  .headliner {
+    font-size: 48px;
+    text-align: center;
+  }
+}

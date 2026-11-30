@@ -1,0 +1,155 @@
+/* ── Базовый блок скелетона с бликом ── */
+
+.sk {
+  position: relative;
+  overflow: hidden;
+  background-color: #e9e9e9;
+  border-radius: 6px;
+}
+
+.sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 100%);
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Тёмный вариант для баннера: хедер белый, на тёмном его видно */
+.sk-dark {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.sk-dark::after {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.12) 50%,
+      transparent 100%);
+}
+
+@keyframes sk-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk::after {
+    animation: none;
+  }
+}
+
+/* ── Баннер ── */
+
+.sk-hero {
+  background-color: #1c1c1c;
+}
+
+.sk-hero-text {
+  width: 40vw;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sk-title {
+  width: 60%;
+  height: 80px;
+  margin-bottom: 8px;
+}
+
+.sk-subtitle {
+  width: 100%;
+  height: 18px;
+}
+
+.sk-short {
+  width: 60%;
+}
+
+/* ── Заголовок секции ── */
+
+.sk-heading {
+  width: 30%;
+  height: 56px;
+}
+
+/* ── Ряд карточек (как в слайдере) ── */
+
+.sk-cards {
+  --per-view: 5;
+  --gap: 20px;
+  display: flex;
+  gap: var(--gap);
+  padding: 20px 12vw;
+}
+
+.sk-card {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sk-card-image {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+}
+
+.sk-card-name {
+  width: 70%;
+  height: 14px;
+  margin-top: 14px;
+}
+
+/* ── Текст ── */
+
+.sk-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+
+.sk-line {
+  width: 100%;
+  height: 14px;
+}
+
+/* ── Мобильная версия ── */
+
+@media (max-width: 768px) {
+  .sk-hero-text {
+    width: 80vw;
+  }
+
+  .sk-title {
+    height: 48px;
+  }
+
+  .sk-heading {
+    width: 60%;
+    height: 40px;
+    margin: 0 auto;
+  }
+
+  .sk-cards {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 1rem;
+  }
+
+  .sk-card {
+    flex: 0 0 calc(50% - 6px);
+  }
+
+  /* 2 колонки: прячем пятую карточку, чтобы ряд не был неполным */
+  .sk-card:nth-child(5) {
+    display: none;
+  }
+}

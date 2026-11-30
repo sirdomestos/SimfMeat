@@ -1,31 +1,34 @@
-import "./App.css";
-import React from 'react';
+import './styles/global.css';
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import './App.css'
-import MainPage from './MainPage.jsx'
-import ProductsPage from './ProductsPage.jsx'
-import BusinessPage from './BusinessPage.jsx'
-import ContactsPage from './ContactsPage.jsx'
+import Header from './components/Header';
+import Footer from './components/Footer';
+import SkeletonPage from './components/SkeletonPage';
+import Seo from './components/Seo';
 
+// Страницы грузятся отдельными чанками; пока грузятся — показываем скелетон
+const MainPage = lazy(() => import('./pages/MainPage'));
+const ProductsPage = lazy(() => import('./pages/ProductsPage'));
+const BusinessPage = lazy(() => import('./pages/BusinessPage'));
+const ContactsPage = lazy(() => import('./pages/ContactsPage'));
+const NewsPage = lazy(() => import('./pages/NewsPage'));
 
 export default function App() {
   return (
     <div>
-      <Routes>
-        
-        <Route path="*" element={<h2>404: Страница не найдена</h2>} />
-        
-        <Route path="/" element={<MainPage/>}/>
-
-        <Route path="/products" element={<ProductsPage/>}/>
-
-        <Route path="/business" element={<BusinessPage/>}/>
-
-        <Route path="/contacts" element={<ContactsPage/>}/>       
-
-      </Routes>
+      <Header />
+      <Suspense fallback={<SkeletonPage />}>
+        <Routes>
+          <Route path="*" element={<><Seo title="Страница не найдена" description="Такой страницы нет." noindex /><h2>404: Страница не найдена</h2></>} />
+          <Route path="/" element={<MainPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/business" element={<BusinessPage />} />
+          <Route path="/contacts" element={<ContactsPage />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/skeleton" element={<SkeletonPage />} />
+        </Routes>
+      </Suspense>
+      <Footer />
     </div>
   )
 }
-
-
