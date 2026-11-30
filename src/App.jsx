@@ -5,6 +5,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import SkeletonPage from './components/SkeletonPage';
 import Seo from './components/Seo';
+import OrgJsonLd from './components/OrgJsonLd';
 
 // Страницы грузятся отдельными чанками; пока грузятся — показываем скелетон
 const MainPage = lazy(() => import('./pages/MainPage'));
@@ -20,18 +21,21 @@ export default function App() {
   return (
     <div>
       {!isAdmin && <Header />}
+      <OrgJsonLd />
+      <main>
       <Suspense fallback={<SkeletonPage />}>
         <Routes>
-          <Route path="*" element={<><Seo title="Страница не найдена" description="Такой страницы нет." noindex /><h2>404: Страница не найдена</h2></>} />
+          <Route path="*" element={<><Seo title="Страница не найдена" description="Такой страницы нет." noindex /><h1>404: Страница не найдена</h1></>} />
           <Route path="/" element={<MainPage />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/business" element={<BusinessPage />} />
           <Route path="/contacts" element={<ContactsPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/admin" element={<AdminPage />} />
-          <Route path="/skeleton" element={<SkeletonPage />} />
+          <Route path="/skeleton" element={<><Seo title="Загрузка" description="Заглушка страницы" path="/skeleton" noindex /><SkeletonPage /></>} />
         </Routes>
       </Suspense>
+      </main>
       {!isAdmin && <Footer />}
     </div>
   )

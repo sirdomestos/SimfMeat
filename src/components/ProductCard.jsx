@@ -31,7 +31,7 @@ export default function ProductCard({ name, image }) {
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
             >
-                <img src={withBase(image)} alt={name} className="product-image" />
+                <img src={withBase(image)} alt={name} className="product-image" loading="lazy" decoding="async" />
             </div>
             <div className="product-name" title={name}><span>{name}</span></div>
         </div>

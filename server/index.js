@@ -244,10 +244,15 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'Не найдено
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '30d', immutable: true }));
 
 if (existsSync(DIST)) {
-    app.use(express.static(DIST, { index: false, maxAge: '1h' }));
+    // Страницы собраны как папки (products/index.html): /products → /products/
+    app.use(express.static(DIST, { maxAge: '1h' }));
     // Хэшированные файлы сборки можно кэшировать надолго
     app.use('/assets', express.static(path.join(DIST, 'assets'), { maxAge: '365d', immutable: true }));
-    app.get(/.*/, (req, res) => res.sendFile(path.join(DIST, 'index.html')));
+    // Остальное — пустая оболочка приложения (404.html): для клиентских страниц это 200,
+    // для несуществующих адресов — честный 404, а не «главная под видом любой страницы»
+    const CLIENT_ONLY = /^\/(admin|business|skeleton)(\/|$)/;
+    app.get(/.*/, (req, res) =>
+        res.status(CLIENT_ONLY.test(req.path) ? 200 : 404).sendFile(path.join(DIST, '404.html')));
 } else {
     app.get('/', (req, res) =>
         res.status(503).send('Сайт ещё не собран. Выполните: npm run build'));
